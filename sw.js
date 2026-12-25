@@ -1,10 +1,10 @@
-const CACHE_NAME = "neon-highway-rush-v27-pwa-v3";
+const CACHE_NAME = "neon-highway-rush-v27-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -19,7 +19,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key.startsWith("neon-highway-rush-") && key !== CACHE_NAME)
+        keys
+          .filter((key) => key.startsWith("neon-highway-rush-") && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -43,11 +44,13 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(async () => (await caches.match("./index.html")) ||
-          new Response("Neon Highway Rush is unavailable offline. Connect to the internet and try again.", {
-            status: 503,
-            headers: {"Content-Type":"text/plain; charset=utf-8"}
-          }))
+        .catch(async () => {
+          return (await caches.match("./index.html")) ||
+            new Response("Neon Highway Rush is unavailable offline. Connect to the internet and try again.", {
+              status: 503,
+              headers: { "Content-Type": "text/plain; charset=utf-8" }
+            });
+        })
     );
     return;
   }

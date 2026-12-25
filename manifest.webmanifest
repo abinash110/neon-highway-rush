@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "https://abinash110.github.io/neon-highway-rush/",
   "name": "Neon Highway Rush",
   "short_name": "Neon Rush",
   "description": "A mobile-friendly highway racing game.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "https://abinash110.github.io/neon-highway-rush/",
+  "scope": "https://abinash110.github.io/neon-highway-rush/",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -19,13 +19,13 @@
   ],
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "https://abinash110.github.io/neon-highway-rush/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "https://abinash110.github.io/neon-highway-rush/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
